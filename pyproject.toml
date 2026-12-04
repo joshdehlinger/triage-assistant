@@ -1,0 +1,25 @@
+[project]
+name = "triage-assistant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Josh Dehlinger", email = "jdehlinger@towson.edu" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.63.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+triage-assistant = "triage_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
