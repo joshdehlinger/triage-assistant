@@ -8,4 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets: API keys for remote model services
+.env
+.env.*
+!.env.example
+
+# macOS Finder metadata
 .DS_Store
