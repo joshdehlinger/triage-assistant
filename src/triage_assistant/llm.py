@@ -14,7 +14,7 @@ environment variables, usually from an env file that is never committed:
 import os
 from dataclasses import dataclass
 
-from openai import OpenAI
+from openai import APIConnectionError, OpenAI
 
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
 DEFAULT_API_KEY = "ollama"  # Ollama ignores the key, but the client requires one
@@ -43,3 +43,17 @@ def load_config() -> LLMConfig:
 
 def make_client(config: LLMConfig) -> OpenAI:
     return OpenAI(base_url=config.base_url, api_key=config.api_key)
+
+
+def explain_api_error(err: Exception, model: str, base_url: str) -> str:
+    """Turn common connection and model errors into a one-line fix for students."""
+    if isinstance(err, APIConnectionError):
+        return (f"Can't reach the model server at {base_url}. "
+                "Is Ollama running? Start the Ollama app, or open http://localhost:11434 to check.")
+    status = getattr(err, "status_code", None)
+    if status == 404:
+        return (f"Model '{model}' not found. Pull it first: ollama pull {model}   "
+                "(see what you have with: ollama list)")
+    if status in (401, 403):
+        return "The server rejected the API key. Check LLM_API_KEY in your env file."
+    return f"{type(err).__name__}: {err}"

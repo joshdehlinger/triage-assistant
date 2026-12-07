@@ -1,6 +1,6 @@
 import pytest
 
-from triage_assistant.llm import DEFAULT_BASE_URL, load_config
+from triage_assistant.llm import DEFAULT_BASE_URL, explain_api_error, load_config
 
 
 def test_defaults_to_local_ollama(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -18,3 +18,11 @@ def test_remote_service_from_environment(monkeypatch: pytest.MonkeyPatch) -> Non
     config = load_config()
     assert config.model == "big-open-model"
     assert not config.is_local
+
+
+def test_missing_model_error_tells_you_to_pull() -> None:
+    class FakeNotFound(Exception):
+        status_code = 404
+
+    message = explain_api_error(FakeNotFound(), "qwen3:4b-instruct", DEFAULT_BASE_URL)
+    assert "ollama pull qwen3:4b-instruct" in message

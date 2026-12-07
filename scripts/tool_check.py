@@ -7,17 +7,19 @@ arguments, plus typical latency. Use it to choose between candidate models.
 Run from the project root (make sure the model is pulled first):
     uv run scripts/tool_check.py --model qwen3:4b
     uv run scripts/tool_check.py --model qwen3.5:9b --trials 5
+    uv run scripts/tool_check.py --model qwen3:4b --no-think   # skip thinking
     uv run --env-file .env.nrp scripts/tool_check.py    # a remote service
 """
 
 import argparse
 import json
+import re
 import statistics
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from openai import OpenAI
+from openai import APIError, OpenAI, omit
 from openai.types.chat import (
     ChatCompletionMessage,
     ChatCompletionMessageFunctionToolCall,
@@ -25,7 +27,7 @@ from openai.types.chat import (
     ChatCompletionToolParam,
 )
 
-from triage_assistant.llm import load_config, make_client
+from triage_assistant.llm import explain_api_error, load_config, make_client
 
 SYSTEM_PROMPT = (
     "You are a security alert triage assistant. Use the provided tools when "
@@ -89,6 +91,14 @@ def function_calls(message: ChatCompletionMessage) -> list[Call]:
     return calls
 
 
+def strip_thinking(text: str) -> str:
+    """Drop leaked reasoning so checks only see the final answer."""
+    text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    if "</think>" in text:
+        text = text.rsplit("</think>", 1)[1]
+    return text.strip()
+
+
 def norm_cwe(value: str) -> str:
     value = value.strip().upper()
     return value if value.startswith("CWE-") else f"CWE-{value}"
@@ -131,9 +141,15 @@ CASES = [
 ]
 
 
+_no_think = False  # set from --no-think in main()
+
+
 def ask(client: OpenAI, model: str, messages: list[ChatCompletionMessageParam]) -> tuple[ChatCompletionMessage, float]:
     start = time.perf_counter()
-    response = client.chat.completions.create(model=model, messages=messages, tools=TOOLS)
+    response = client.chat.completions.create(
+        model=model, messages=messages, tools=TOOLS,
+        reasoning_effort="none" if _no_think else omit,
+    )
     return response.choices[0].message, time.perf_counter() - start
 
 
@@ -158,7 +174,7 @@ def round_trip(client: OpenAI, model: str) -> tuple[bool, float]:
     for tc in tool_calls:
         messages.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(FAKE_ALERT)})
     final, t2 = ask(client, model, messages)
-    text = (final.content or "").lower()
+    text = strip_thinking(final.content or "").lower()
     return ("ssh" in text or "203.0.113.7" in text), t1 + t2
 
 
@@ -167,13 +183,20 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Measure tool-calling reliability.")
     parser.add_argument("--model", default=config.model, help="model name (default: LLM_MODEL or qwen3:4b)")
     parser.add_argument("--trials", type=int, default=5, help="repetitions per case")
+    parser.add_argument("--no-think", action="store_true", help="ask the model to skip thinking (reasoning_effort=none); thinking-only models ignore this")
     args = parser.parse_args()
+    global _no_think
+    _no_think = args.no_think
     client = make_client(config)
 
     where = "local Ollama" if config.is_local else config.base_url
-    print(f"Model: {args.model} @ {where}   trials per case: {args.trials}")
+    mode = "   thinking: off" if args.no_think else "   thinking: model default"
+    print(f"Model: {args.model} @ {where}   trials per case: {args.trials}{mode}")
     print("Warming up (first call loads the model into memory)...")
-    _, warmup = ask(client, args.model, [{"role": "user", "content": "Hi"}])
+    try:
+        _, warmup = ask(client, args.model, [{"role": "user", "content": "Hi"}])
+    except APIError as err:
+        raise SystemExit(explain_api_error(err, args.model, config.base_url)) from None
     print(f"  load + first reply: {warmup:.1f} s\n")
 
     rt_passes = 0
