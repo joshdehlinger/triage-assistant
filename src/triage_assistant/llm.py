@@ -18,7 +18,7 @@ from openai import APIConnectionError, OpenAI
 
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
 DEFAULT_API_KEY = "ollama"  # Ollama ignores the key, but the client requires one
-DEFAULT_MODEL = "qwen3:4b"
+DEFAULT_MODEL = "qwen3:4b-instruct"
 
 
 @dataclass(frozen=True)
