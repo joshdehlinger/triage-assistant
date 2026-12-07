@@ -29,3 +29,4 @@ def cvss_to_severity(score: float) -> Severity:
     if score < 9.0:
         return Severity.HIGH
     return Severity.CRITICAL
+
