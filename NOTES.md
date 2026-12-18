@@ -6,10 +6,14 @@
 | Office iMac | Apple M1 | ? | ? |
 | MacBook Pro 13" (2020) | Apple M1 | 16 GB | Golden Gate 27.2.1 |
 
-## Model
-- `qwen3:4b-instruct`, Ollama ID `0edcdef34593` (2.5 GB)
-- Laptop `tool_check.py --trials 3`: all cases 3/3, required pass rate 100%, load + first reply 0.6 s, case medians 1.2–4.1 s
-- iMac results: see pilot log
+## Models (laptop, `tool_check.py --trials 3`)
+| Model | Ollama ID | Size | Load + first reply | Case medians | Required pass |
+|---|---|---|---|---|---|
+| `qwen3:4b-instruct` (chosen) | `0edcdef34593` | 2.5 GB | 0.6 s | 1.2–4.1 s | 100% |
+| `qwen3:8b` (`--no-think`) | `500a1f067a9f` | 5.2 GB | 1.2 s | 2.1–7.3 s | 100% |
+
+Both passed every case 3/3, including the optional two-tools case. 8b is about 2x slower.
+iMac results: see pilot log.
 
 ## Problems hit
 - zsh breaks on inline `# comments` in pasted commands. Keep comments out of commands.
