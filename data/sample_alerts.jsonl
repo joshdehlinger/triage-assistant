@@ -1,0 +1,21 @@
+{"alert_id": "ALR-1001", "timestamp": "2027-01-18T01:12:44Z", "source": "waf", "host": "portal-web-01", "title": "SQL injection attempt blocked on /login", "cvss": 9.8, "cwe": "CWE-89", "cve": null}
+{"alert_id": "ALR-1002", "timestamp": "2027-01-18T01:15:02Z", "source": "ids", "host": "core-sw-02", "title": "Port scan from 10.20.4.17", "cvss": null, "cwe": null, "cve": null}
+{"alert_id": "ALR-1003", "timestamp": "2027-01-18T01:20:30-05:00", "source": "vuln_scanner", "host": "fw-edge-01", "title": "PAN-OS GlobalProtect command injection", "cvss": 10.0, "cwe": "CWE-77", "cve": "CVE-2024-3400"}
+{"alert_id": "ALR-1004", "timestamp": "2027-01-18T01:31:09Z", "source": "edr", "host": "lab-ws-114", "title": "Suspicious PowerShell download cradle", "cvss": 7.0, "cwe": "CWE-94", "cve": null}
+{"alert_id": "ALR-1005", "timestamp": "2027-01-18T01:44:51Z", "source": "vuln_scanner", "host": "hr-app-03", "title": "Reflected XSS in search parameter", "cvss": 6.1, "cwe": "CWE-79", "cve": null}
+{"alert_id": "ALR-1006", "timestamp": "2027-01-18T02:03:17Z", "source": "waf", "host": "portal-web-01", "title": "Path traversal attempt", "cvss": 11.2, "cwe": "CWE-22", "cve": null}
+{"alert_id": "ALR-1007", "timestamp": "2027-01-18T02:05:00", "source": "ids", "host": "core-sw-01", "title": "Outbound connection to known C2 address", "cvss": null, "cwe": null, "cve": null}
+{"alert_id": "ALR-1008", "timestamp": "2027-01-18T02:11:42Z", "source": "netflow", "host": "core-sw-01", "title": "Unusual traffic volume", "cvss": 4.0, "cwe": null, "cve": null}
+{"alert_id": "ALR-1009", "timestamp": "yesterday 2am", "source": "edr", "host": "nurse-ws-22", "title": "Credential dumping tool detected", "cvss": 8.8, "cwe": "CWE-522", "cve": null}
+{"timestamp": "2027-01-18T02:30:15Z", "source": "waf", "host": "portal-web-02", "title": "Excessive login failures", "cvss": 5.3, "cwe": "CWE-307", "cve": null}
+{"alert_id": "ALR-1004", "timestamp": "2027-01-18T01:31:09Z", "source": "edr", "host": "lab-ws-114", "title": "Suspicious PowerShell download cradle", "cvss": 7.0, "cwe": "CWE-94", "cve": null}
+{"alert_id": "ALR-1011", "timestamp": "2027-01-18T02:47:33Z", "source": "vuln_scanner", "host": "pharm-db-01", "title": "OpenSSH regreSSHion race condition", "cvss": 8.1, "cwe": "CWE-362", "cve": "CVE-2024-6387"}
+{"alert_id": "ALR-1012", "timestamp": "2027-01-18T02:52:10Z", "source": "vuln_scanner", "host": "imaging-01", "title": "TLS certificate expires in 20 days", "cvss": 0.0, "cwe": null, "cve": null}
+{"alert_id": "ALR-1013", "timestamp": "2027-01-18T03:01:58Z", "source": "edr", "host": "lab-ws-114", "title": "New scheduled task created", "cvss": 3.9, "cwe": null, "cve": null}
+{"alert_id": "ALR-1014", "timestamp": "2027-01-18T03:10:27Z", "source": "waf", "host": "portal-web-02", "title": "Cross-site scripting payload in comment field", "cvss": "6.1", "cwe": "79", "cve": null}
+{"alert_id": "ALR-1015", "timestamp": "2027-01-18T03:22:40Z", "source": "ids", "host": "guest-wifi-gw", "title": "DNS tunneling pattern
+
+{"alert_id": "ALR-1016", "timestamp": "2027-01-18T03:35:12Z", "source": "vuln_scanner", "host": "billing-app-02", "title": "Apache Struts file upload path traversal", "cvss": 9.8, "cwe": "CWE-22", "cve": "CVE-2023-50164"}
+{"alert_id": "ALR-1017", "timestamp": "2027-01-18T03:41:05Z", "source": "edr", "host": "reception-ws-03", "title": "USB mass storage device connected", "cvss": 2.4, "cwe": null, "cve": null}
+{"alert_id": "alr-1018", "timestamp": "2027-01-18T03:50:49Z", "source": "ids", "host": "core-sw-02", "title": "SMB brute force from internal host", "cvss": null, "cwe": "CWE-307", "cve": null}
+{"alert_id": "ALR-1019", "timestamp": "2027-01-18T04:02:13Z", "source": "edr", "host": "nurse-ws-22", "title": "Ransomware canary file modified", "cvss": 9.0, "cwe": null, "cve": null}

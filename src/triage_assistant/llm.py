@@ -1,14 +1,14 @@
 """One place to decide which model server the app talks to.
 
 By default everything goes to the local Ollama server. Any OpenAI-compatible
-service (for example a NAIRR inference allocation) works by setting three
+service (for example OpenRouter) works by setting three
 environment variables, usually from an env file that is never committed:
 
     LLM_BASE_URL   e.g. http://localhost:11434/v1   (default: local Ollama)
     LLM_API_KEY    the service's key or token        (default: "ollama")
-    LLM_MODEL      the model name on that service    (default: qwen3:4b)
+    LLM_MODEL      the model name on that service    (default: qwen3:4b-instruct)
 
-    uv run --env-file .env.nrp scripts/hello_ollama.py
+    uv run --env-file .env.openrouter scripts/hello_ollama.py
 """
 
 import os

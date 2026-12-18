@@ -4,15 +4,21 @@ COSC 490 bootcamp project. A local-first assistant that helps an analyst triage 
 
 ## Quick start
 
+Run these from the project folder:
+
 ```bash
-uv sync                              # create .venv and install dependencies
-uv run pytest                        # run the tests
-uv run scripts/hello_ollama.py       # first call to the local model (Ollama must be running)
-uv run scripts/tool_check.py --model qwen3:4b   # measure tool-calling reliability
+uv sync
+uv run pytest
+uv run scripts/hello_ollama.py
+uv run scripts/tool_check.py --trials 3
 ```
+
+`uv sync` creates `.venv` and installs dependencies; `uv run pytest` runs the tests. The two scripts need Ollama running with `qwen3:4b-instruct` pulled.
 
 ## Layout
 
 - `src/triage_assistant/`: application code
 - `tests/`: pytest tests
 - `scripts/`: Week 0 environment checks
+- `data/`: synthetic sample data (no real alerts)
+- `docs/week1/`: Week 1 inputs: analyst brief, spec template, flawed-spec warm-up, Python on-ramp, review exercise
