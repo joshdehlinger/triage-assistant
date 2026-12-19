@@ -6,11 +6,15 @@
 
 **What a good requirement looks like** (from your software engineering course). Each quality matches one of the categories below:
 - **Unambiguous:** one reading only. ("Properly" has many.)
-- **Complete:** says what happens in every case, including the bad ones.
-- **Consistent:** doesn't contradict other requirements or the stakeholder.
+- **Complete:** says what happens in every case, including the bad ones. ("Load the alerts" says nothing about broken lines.)
+- **Consistent:** doesn't contradict other requirements or the stakeholder. (A rule the brief rules out is inconsistent.)
 - **Verifiable:** a test or check can show whether it's met. ("Fast" can't; "under 2 s for 400 alerts" can.)
 - **What, not how:** states the need and leaves the design to the designer. ("Use a regex" is a design choice.)
-- Quality concerns (speed, privacy, portability) count as requirements too, and are easy to leave out.
+- Quality concerns (speed, privacy, portability) count as requirements too, and are easy to leave out. (Leaving them out is a *missing quality concern*.)
+
+**Ambiguous or not verifiable?** If people could read it two ways, it's *ambiguous*. If everyone agrees what it means but no test could check it ("fast", "good enough"), it's *not verifiable*.
+
+**Hint:** at least one requirement contradicts what Dana asked for. It's the most harmful kind of problem, and the easiest to miss if you only read the spec.
 
 **Time:** 20 minutes, after reading the brief. Work alone first; compare with a neighbour if you're in class.
 

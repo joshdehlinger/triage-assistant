@@ -24,6 +24,11 @@ Use Copilot **Ask** mode if an explanation helps ("Why does `sorted` put Low bef
 | 7 | `ex7_sorting.py` | `Comparator` | Sort keys, tuple keys, and why `None` breaks a plain sort. |
 | 8 | `ex8_datetimes.py` | `Instant` vs `LocalDateTime` | Time-zone-aware vs naive datetimes. |
 
+**Suggested Ask prompts** for the exercises Java programmers usually find hardest. Ask *after* you predict, and ask for an explanation, not the output:
+- **ex3:** "Explain how this Pydantic `BaseModel` validates data when an object is created, compared with a Java class that validates in its constructor. When does Pydantic convert a value instead of rejecting it?"
+- **ex4:** "Explain `float | None`, `Field(ge=0.0, le=10.0)` and `@field_validator` here, compared with Java Bean Validation (`@Min`, `@Max`, `@Pattern`)."
+- **ex6:** "Explain the list comprehension, the dict loop and `setdefault` in this file, with the Java Streams or `HashMap` code that does the same thing."
+
 **Done when:** `predictions.md` has a prediction and a right/wrong mark for every printed line, plus your surprise notes. Count your score; nobody grades it, but you'll want it for the reflection.
 
 Several of these surprises are traps in the alert intake you're about to build. When you review the agent's code later, look for them.
