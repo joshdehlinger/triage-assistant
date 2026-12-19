@@ -2,9 +2,17 @@
 
 *Adapted for alert intake from the flawed-spec exercise in Michael Elhadad's Software Engineering with AI course (BGU), `W1/triage-spec-examples/exercises/flawed-spec.md`.*
 
-A teammate wrote this spec for alert intake and was about to hand it to a coding agent. Before you write your own spec, find what's wrong with this one.
+**Scenario.** Your teammate read Dana's brief (`docs/week1/analyst_brief.md`) and wrote this spec in ten minutes. They're about to hand it to a coding agent. Before they do, check it **against the brief**: anything the agent would have to guess, or anything that contradicts what Dana asked for, will end up in the code.
 
-**Time:** 20 minutes. Work alone first; compare with a neighbour if you're in class.
+**What a good requirement looks like** (from your software engineering course). Each quality matches one of the categories below:
+- **Unambiguous:** one reading only. ("Properly" has many.)
+- **Complete:** says what happens in every case, including the bad ones.
+- **Consistent:** doesn't contradict other requirements or the stakeholder.
+- **Verifiable:** a test or check can show whether it's met. ("Fast" can't; "under 2 s for 400 alerts" can.)
+- **What, not how:** states the need and leaves the design to the designer. ("Use a regex" is a design choice.)
+- Quality concerns (speed, privacy, portability) count as requirements too, and are easy to leave out.
+
+**Time:** 20 minutes, after reading the brief. Work alone first; compare with a neighbour if you're in class.
 
 **Your tasks**
 1. Find at least **10 problems**. For each, write what a coding agent would have to **guess**, and what could go wrong if it guessed differently from what the analyst wanted.

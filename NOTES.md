@@ -20,3 +20,6 @@ iMac results: see pilot log.
 - Zip downloads and Finder copying drop dot files. Clone with Git instead.
 - Pasting a command block before Ollama was installed made every line fail. Install, check `ollama --version`, then run the rest.
 - Plain `python3` on the laptop is Homebrew 3.9. Use `uv run` and the `.venv` interpreter.
+
+## Week 1
+This took me about 30 mins to skim through. I liked to latter 2 papers as they were more about how SE now fits in the new AI landscape and what impacts future careers might have. The 2 VS Code links were good but felt more like resources than readings. 
