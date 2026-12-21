@@ -21,7 +21,8 @@ Line numbers refer to `data/sample_alerts.jsonl`.
 |---|---|---|
 | US-2.1 | **Given** the sample file, **when** it is loaded, **then** exactly lines 6, 8, 9, 10, 15, 16 and 20 are rejected, numbered from 1 | Yes: unit test |
 | US-2.2 | **Given** line 6 (`cvss: 11.2`), **then** its reason names the field `cvss`; **given** line 8 (`source: netflow`), **then** its reason names `source` | Yes: unit test |
-| US-2.3 | **Given** a blank line, **when** the file is loaded, **then** it is skipped and is neither loaded nor rejected (A-6) | Yes: unit test |
+| US-2.3 | **Given** a blank or whitespace-only line, **when** the file is loaded, **then** it is skipped and is neither loaded nor rejected (A-6) | Yes: unit test |
+| US-2.4 | **Given** a line that is valid JSON but not an object (for example `[1, 2]`), **when** the file is loaded, **then** it is rejected with the reason "not a JSON object" | Yes: unit test |
 
 ### US-3 See a repeated alert once
 **As** a Tier 1 analyst, **I want** an alert that a tool sent twice to appear once, **so that** I don't triage it twice.
@@ -37,7 +38,7 @@ Line numbers refer to `data/sample_alerts.jsonl`.
 | ID | Acceptance criterion | Verifiable? |
 |---|---|---|
 | US-4.1 | **Given** alerts with CVSS 9.8, 7.0, 6.1, 3.9 and 0.0, **when** they are loaded, **then** their severities are Critical, High, Medium, Low and None (CVSS v3.x bands, `cvss_to_severity`) | Yes: unit test |
-| US-4.2 | **Given** the sample file, **when** it is loaded, **then** alerts are ordered Critical, High, Medium, Low, None, then No score; within a severity, higher CVSS first, then earlier time (A-3) | Yes: unit test |
+| US-4.2 | **Given** the sample file, **when** it is loaded, **then** alerts are ordered Critical, High, Medium, Low, None, then No score; within a severity, higher CVSS first, then earlier time, then `alert_id` (A-3). No-score alerts are ordered by time, then `alert_id` | Yes: unit test |
 
 ### US-5 Keep alerts that have no score
 **As** a Tier 1 analyst, **I want** alerts without a CVSS score kept and shown, **so that** IDS alerts, which rarely have one, aren't lost.
@@ -78,7 +79,8 @@ Line numbers refer to `data/sample_alerts.jsonl`.
 | A-3 | Where should unscored alerts go in the order? | **After all scored alerts.** Ask Dana: some unscored IDS alerts (ALR-1007) may be urgent. |
 | A-4 | A time with no time zone (line 7): what zone is it? | **UTC.** The alert is loaded; ask the tools team to add the zone. |
 | A-5 | Same ID twice: keep which one? Is it an error? | **Keep the first**, count later copies as duplicates, not rejected lines. |
-| A-6 | Should blank lines be reported? | **No.** Skip them silently; they carry no alert. |
+| A-6 | Should blank lines be reported? | **No.** Skip blank and whitespace-only lines silently; they carry no alert. |
+| A-8 | A tool adds a field we don't know about: reject the line? | **No.** Unknown fields are ignored. Tools add fields over time. |
 | A-7 | A number written as a string (`"cvss": "6.1"`, `"cwe": "79"`, line 15): accept? | **Rejected** (ADR-1). |
 
 ## 4. Design note
@@ -100,7 +102,9 @@ Line numbers refer to `data/sample_alerts.jsonl`.
 
 `Alert.severity` returns a `Severity` from `cvss_to_severity`, or `None` when there's no score (shown as "No score"). Pydantic **strict mode** for numbers, so `"6.1"` is rejected.
 
-**What `load_alerts` returns:** an `IntakeResult` (Pydantic model) with `alerts: list[Alert]` (sorted per US-4.2), `rejected: list[Rejected]` (`line: int`, numbered from 1, and `reason: str`), and `duplicates: list[int]` (line numbers). Reading uses `encoding="utf-8"`. `load_alerts` never raises for bad lines; only a missing file raises.
+**What `load_alerts` returns:** an `IntakeResult` (Pydantic model) with `alerts: list[Alert]` (sorted per US-4.2), `rejected: list[Rejected]` (`line: int`, numbered from 1, and `reason: str`), and `duplicates: list[int]` (line numbers). Reading uses `encoding="utf-8"`. `load_alerts` never raises for bad lines; only a missing or unreadable file raises.
+
+**Command exit status:** 0 when the file was read, even if lines were rejected; non-zero only when the file can't be read.
 
 **Example output**
 ```text
@@ -135,6 +139,7 @@ Fill this in **after** the agent builds and you review.
 | US-2.1 | | |
 | US-2.2 | | |
 | US-2.3 | | |
+| US-2.4 | | |
 | US-3.1 | | |
 | US-3.2 | | |
 | US-4.1 | | |
